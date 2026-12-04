@@ -1,0 +1,17 @@
+{
+  "title": "Slot Engine LGS",
+  "root": true,
+  "pages": [
+    "---Introduction---",
+    "index",
+    "---Configuration---",
+    "config",
+    "---Usage---",
+    "sessions",
+    "engine-rgs",
+    "---Extending---",
+    "game-math",
+    "storage",
+    "custom-lgs"
+  ]
+}

@@ -1,0 +1,39 @@
+name: Version PR
+
+on:
+  push:
+    branches:
+      - main
+
+concurrency: ${{ github.workflow }}-${{ github.ref }}
+
+permissions:
+  contents: write # to create release (changesets/action)
+  issues: write # to post issue comments (changesets/action)
+  pull-requests: write # to create pull request (changesets/action)
+
+jobs:
+  version:
+    name: Version PR
+
+    if: github.repository == 'slot-engine/slot-engine'
+
+    timeout-minutes: 20
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/ci-setup
+      - uses: ./.github/actions/ci-checks
+
+      - name: Create Release PR
+        uses: changesets/action@v2
+        with:
+          commit-message: "chore: version packages"
+          pr-title: "chore: version packages"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # `changeset version` bumps manifests, then formats via `pnpm exec prettier`.
+          # pnpm 11 would run a frozen-lockfile install before exec and fail on the bump.
+          pnpm_config_verify_deps_before_run: false

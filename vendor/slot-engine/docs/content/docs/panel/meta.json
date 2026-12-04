@@ -1,0 +1,17 @@
+{
+  "title": "Slot Engine Panel",
+  "root": true,
+  "pages": [
+    "---Introduction---",
+    "index",
+    "---Panel Configuration---",
+    "config/index",
+    "---Modules---",
+    "modules/information",
+    "modules/play",
+    "modules/simulation",
+    "modules/bet-simulation",
+    "modules/reelset-designer",
+    "modules/explorer"
+  ]
+}

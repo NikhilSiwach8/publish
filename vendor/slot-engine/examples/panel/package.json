@@ -1,0 +1,15 @@
+{
+  "name": "example-panel",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "start": "tsx ./index.ts"
+  },
+  "dependencies": {
+    "@slot-engine/lgs": "0.1.2",
+    "@slot-engine/panel": "0.3.0"
+  },
+  "devDependencies": {
+    "tsx": "4.20.6"
+  }
+}
