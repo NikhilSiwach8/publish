@@ -106,3 +106,24 @@ Game events (positions use padded rows, i.e. row + 1):
 | `duelResult` | `playerWin`, `opponentWin`, `playerWins`, `amount` | End of a duel |
 
 In duel books every event inside a round carries `side`: `"player"` or `"opponent"`. Rounds are interleaved spin by spin.
+
+## Development
+
+Setup (clones Stake's math-sdk into `math-sdk/` and links this game into it):
+
+```bash
+scripts/setup_math_sdk.sh
+```
+
+All commands below run from `math-sdk/`.
+
+| Task | Command |
+|---|---|
+| Regenerate reel strips | `env/bin/python games/naughty_or_nice/reels/generate_reels.py` |
+| Simulate all modes | `env/bin/python games/naughty_or_nice/run.py --sims 100000` |
+| Optimise to 96.01% | `env/bin/python games/naughty_or_nice/run.py --no-sims --optimize` |
+| Format / RGS checks | `env/bin/python games/naughty_or_nice/run.py --no-sims --checks` |
+| Replay-validate books | `env/bin/python games/naughty_or_nice/tools/validate_books.py base silent_night_duel ...` (needs `--uncompressed` books) |
+| Quick in-memory tuning | `env/bin/python games/naughty_or_nice/tools/quick_sim.py <mode> <criteria> <n>` |
+
+Files: `game_config.py` (symbols, paytable, modes), `game_executables.py` (mechanics), `gamestate.py` (spin and duel flow), `game_events.py` (book events), `game_optimization.py` (RTP targets).

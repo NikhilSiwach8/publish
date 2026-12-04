@@ -51,6 +51,10 @@ if __name__ == "__main__":
 
     config = GameConfig()
     gamestate = GameState(config)
+    if args.optimize or args.analyze or args.no_sims or set(modes) == set(ALL_MODES):
+        from game_optimization import OptimizationSetup
+
+        OptimizationSetup(config)  # must precede generate_configs: it writes math_config.json
 
     if not args.no_sims:
         create_books(
@@ -64,11 +68,6 @@ if __name__ == "__main__":
         )
     if set(modes) == set(ALL_MODES) or args.no_sims:
         generate_configs(gamestate)
-
-    if args.optimize or args.analyze:
-        from game_optimization import OptimizationSetup
-
-        OptimizationSetup(config)
 
     if args.optimize:
         from optimization_program.run_script import OptimizationExecution
