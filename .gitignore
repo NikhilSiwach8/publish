@@ -1,1 +1,4 @@
 node_modules/
+math-sdk/
+games/*/library/
+__pycache__/
