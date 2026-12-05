@@ -12,7 +12,7 @@
 <script lang="ts">
 	import { Tween } from 'svelte/motion';
 	import { backOut, cubicIn } from 'svelte/easing';
-	import { Container, Rectangle, Text } from 'pixi-svelte';
+	import { Container, Rectangle, Sprite, Text } from 'pixi-svelte';
 	import { stateBet } from 'state-shared';
 
 	import { getContext } from '../game/context';
@@ -42,43 +42,38 @@
 		},
 	});
 
-	const width = $derived(board.width * 0.86);
-	const height = $derived(subtitle ? board.height * 0.36 : board.height * 0.26);
+	// The ribbon art is 1024x334; its flat red band sits a little above the middle.
+	const width = $derived(board.width * 1.05);
+	const height = $derived(width * (334 / 1024));
+	const bandY = $derived(-height * 0.06);
 </script>
 
 {#if show}
 	<Container x={board.x} y={board.y} scale={scale.current}>
-		<Rectangle
-			anchor={0.5}
-			{width}
-			{height}
-			borderRadius={10}
-			backgroundColor={INK[tone]}
-			borderColor={INK.snow}
-			borderWidth={6}
-		/>
-		<Rectangle
-			anchor={0.5}
-			width={width - 22}
-			height={height - 22}
-			borderRadius={6}
-			backgroundAlpha={0}
-			borderColor={INK.ink}
-			borderWidth={3}
-		/>
+		<Sprite key="ribbonBanner" anchor={0.5} {width} {height} />
 		<Text
 			anchor={0.5}
-			y={subtitle ? -height * 0.14 : 0}
+			y={bandY}
 			text={title}
-			style={textStyle(Math.min(board.height * 0.12, (width * 1.7) / Math.max(title.length, 1)), tone === 'gold' ? INK.ink : INK.snow, tone === 'gold' ? 0 : 6)}
+			style={textStyle(Math.min(height * 0.24, (width * 1.2) / Math.max(title.length, 1)), INK.snow, 6)}
 		/>
 		{#if subtitle}
-			<Text
-				anchor={0.5}
-				y={height * 0.22}
-				text={subtitle}
-				style={textStyle(board.height * 0.06, tone === 'gold' ? INK.ink : INK.gold, tone === 'gold' ? 0 : 4)}
-			/>
+			<Container y={height * 0.5}>
+				<Rectangle
+					anchor={0.5}
+					width={width * 0.62}
+					height={height * 0.24}
+					borderRadius={height * 0.12}
+					backgroundColor={tone === 'gold' ? INK.gold : INK.ink}
+					borderColor={INK.snow}
+					borderWidth={4}
+				/>
+				<Text
+					anchor={0.5}
+					text={subtitle}
+					style={textStyle(Math.min(height * 0.13, (width * 1.0) / Math.max(subtitle.length, 1)), tone === 'gold' ? INK.ink : INK.gold, tone === 'gold' ? 0 : 4)}
+				/>
+			</Container>
 		{/if}
 	</Container>
 {/if}

@@ -4,7 +4,7 @@
 	import { EnablePixiExtension } from 'components-pixi';
 	import { EnableHotkey } from 'components-shared';
 	import { MainContainer } from 'components-layout';
-	import { App, Text, REM } from 'pixi-svelte';
+	import { App, Sprite, REM } from 'pixi-svelte';
 	import { stateModal } from 'state-shared';
 
 	import { UI, UiGameName } from 'components-ui-pixi';
@@ -99,11 +99,7 @@
 				<UiGameName name="NAUGHTY OR NICE" />
 			{/snippet}
 			{#snippet logo()}
-				<Text
-					anchor={{ x: 1, y: 0 }}
-					text="NAUGHTY OR NICE"
-					style={textStyle(REM * 1.6, INK.gold, 5)}
-				/>
+				<Sprite key="logo" anchor={{ x: 1, y: 0 }} width={REM * 13} height={REM * 6.5} />
 			{/snippet}
 		</UI>
 		<Win />

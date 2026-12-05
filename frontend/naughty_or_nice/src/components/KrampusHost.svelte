@@ -53,17 +53,14 @@
 {#if offset.current < 0.999}
 	<Container x={home.x + dx * offset.current} y={home.y + dy * offset.current}>
 		<Sprite key={cheering ? 'krampusCheer' : 'krampus'} anchor={0.5} {width} {height} />
-		<Container x={0} y={-height * 0.56} scale={bubble.current}>
-			<Rectangle
+		<Container x={-width * 0.1} y={-height * 0.66} scale={bubble.current}>
+			<Sprite key="speechScroll" anchor={0.5} width={width * 1.15} height={width * 0.575} />
+			<Text
 				anchor={0.5}
-				width={width * 1.0}
-				height={height * 0.16}
-				borderRadius={height * 0.08}
-				backgroundColor={INK.snow}
-				borderColor={INK.ink}
-				borderWidth={4}
+				y={-width * 0.04}
+				text={caption}
+				style={textStyle(Math.min(height * 0.085, (width * 1.5) / Math.max(caption.length, 1)), INK.berry, 0)}
 			/>
-			<Text anchor={0.5} text={caption} style={textStyle(height * 0.075, INK.berry, 0)} />
 		</Container>
 	</Container>
 {/if}

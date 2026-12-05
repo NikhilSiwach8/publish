@@ -88,6 +88,23 @@ export default {
 		src: new URL('../../assets/game/bg_bonus_portrait.png', import.meta.url).href,
 		preload: true,
 	},
+	logo: {
+		type: 'sprite',
+		src: new URL('../../assets/game/logo.png', import.meta.url).href,
+		preload: true,
+	},
+	signPanel: {
+		type: 'sprite',
+		src: new URL('../../assets/game/sign_panel.png', import.meta.url).href,
+	},
+	ribbonBanner: {
+		type: 'sprite',
+		src: new URL('../../assets/game/ribbon_banner.png', import.meta.url).href,
+	},
+	speechScroll: {
+		type: 'sprite',
+		src: new URL('../../assets/game/speech_scroll.png', import.meta.url).href,
+	},
 	frame: {
 		type: 'sprite',
 		src: new URL('../../assets/game/frame.png', import.meta.url).href,

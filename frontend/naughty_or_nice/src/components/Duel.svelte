@@ -135,17 +135,17 @@
 
 {#if result}
 	<Container x={board.x} y={board.y} scale={pop.current}>
-		<Rectangle anchor={0.5} width={board.width * 0.9} height={board.height * 0.5} borderRadius={14} backgroundColor={result.playerWins ? INK.pine : INK.night} borderColor={INK.gold} borderWidth={8} />
-		<Text anchor={0.5} y={-board.height * 0.12} text={result.playerWins ? `${playerTeam.tag} WINS!` : `${opponentTeam.tag} WINS`} style={textStyle(board.height * 0.1)} />
+		<Sprite key="signPanel" anchor={0.5} width={board.width * 1.3} height={board.width * 1.3 * (567 / 1024)} />
+		<Text anchor={0.5} y={-board.height * 0.06} text={result.playerWins ? `${playerTeam.tag} WINS!` : `${opponentTeam.tag} WINS`} style={textStyle(board.height * 0.1)} />
 		<Text
 			anchor={0.5}
-			y={board.height * 0.04}
+			y={board.height * 0.08}
 			text={`${money(duel.totals.player)}  vs  ${money(duel.totals.opponent)}`}
 			style={textStyle(board.height * 0.05, INK.snow, 4)}
 		/>
 		<Text
 			anchor={0.5}
-			y={board.height * 0.14}
+			y={board.height * 0.18}
 			text={result.playerWins ? `You take ${money(result.amount)}` : 'Better luck next Christmas'}
 			style={textStyle(board.height * 0.06, INK.gold, 5)}
 		/>

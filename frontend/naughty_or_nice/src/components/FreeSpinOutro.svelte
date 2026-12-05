@@ -8,7 +8,7 @@
 </script>
 
 <script lang="ts">
-	import { Container, Rectangle, Text } from 'pixi-svelte';
+	import { Container, Rectangle, Text, Sprite } from 'pixi-svelte';
 	import { FadeContainer, WinCountUpProvider, ResponsiveText } from 'components-pixi';
 	import { bookEventAmountToCurrencyString } from 'utils-shared/amount';
 	import { waitForResolve } from 'utils-shared/wait';
@@ -52,16 +52,15 @@
 
 				<MainContainer>
 					<Container x={main.width / 2} y={main.height * 0.46}>
-						<Rectangle anchor={0.5} width={680} height={400} borderRadius={18} backgroundColor={INK.berry} borderColor={INK.snow} borderWidth={8} />
-						<Rectangle anchor={0.5} width={646} height={366} borderRadius={12} backgroundAlpha={0} borderColor={INK.ink} borderWidth={3} />
-						<Text anchor={0.5} y={-110} text={isBigWin ? 'WHAT A NIGHT!' : 'MERRY CHRISTMAS'} style={textStyle(48, INK.gold, 6)} />
-						<Text anchor={0.5} y={-40} text="TOTAL WIN" style={textStyle(34, INK.snow, 5)} />
+						<Sprite key="signPanel" anchor={0.5} width={860} height={476} />
+						<Text anchor={0.5} y={-40} text={isBigWin ? 'WHAT A NIGHT!' : 'MERRY CHRISTMAS'} style={textStyle(44, INK.gold, 6)} />
+						<Text anchor={0.5} y={20} text="TOTAL WIN" style={textStyle(30, INK.snow, 5)} />
 						<ResponsiveText
 							anchor={0.5}
-							y={60}
+							y={115}
 							text={bookEventAmountToCurrencyString(countUpAmount)}
 							style={textStyle(110, INK.snow, 9)}
-							maxWidth={600}
+							maxWidth={560}
 						/>
 					</Container>
 				</MainContainer>

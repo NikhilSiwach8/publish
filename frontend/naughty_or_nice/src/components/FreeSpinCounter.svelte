@@ -29,6 +29,8 @@
 		},
 	});
 
+	const W = SYMBOL_SIZE * 1.7;
+	const H = SYMBOL_SIZE * 0.5;
 	// Right of the grid on wide screens; above the grid's left corner on portrait screens.
 	const board = $derived(context.stateGameDerived.boardLayout());
 	const stacked = $derived(context.stateLayoutDerived.isStacked());
@@ -37,8 +39,6 @@
 			? { x: board.x, y: board.y - board.height / 2 - 335 }
 			: { x: board.x + board.width / 2 + W * 0.75, y: board.y - board.height / 2 + H * 0.6 },
 	);
-	const W = SYMBOL_SIZE * 1.7;
-	const H = SYMBOL_SIZE * 0.5;
 </script>
 
 <MainContainer>

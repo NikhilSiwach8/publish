@@ -260,12 +260,36 @@ PALETTE = np.array(list(INKS.values()), dtype=np.float64)
 PALETTE_LAB = _to_lab(PALETTE)
 
 
+def _knock_out_background(img):
+    """ChatGPT sometimes returns a 'transparent' asset on solid black or white. If all four corners are
+    opaque and the same colour, flood-fill that colour away from the edges (tight tolerance, so a dark
+    outline next to a black background survives)."""
+    w, h = img.size
+    corners = [img.getpixel(p) for p in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1))]
+    if any(c[3] < 250 for c in corners) or max(max(c[:3]) for c in corners) - min(min(c[:3]) for c in corners) > 6:
+        return img
+    bg = corners[0][:3]
+    thresh = 3 if max(bg) < 40 else 24
+    rgb = img.convert("RGB")
+    marker = (255, 0, 255) if bg != (255, 0, 255) else (0, 255, 0)
+    for p in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)):
+        if rgb.getpixel(p) != marker:
+            ImageDraw.floodfill(rgb, p, marker, thresh=thresh)
+    mask = np.all(np.asarray(rgb) == marker, axis=-1)
+    a = np.asarray(img).copy()
+    a[mask, 3] = 0
+    print(f"  removed a solid {bg} background")
+    return Image.fromarray(a, "RGBA")
+
+
 def process(key):
     _, _, transparent, out_name = ASSETS[key]
     src = os.path.join(RAW, f"{key}.png")
     if not os.path.exists(src):
         return False
     img = Image.open(src).convert("RGBA")
+    if transparent:
+        img = _knock_out_background(img)
     rng = np.random.default_rng(abs(hash(key)) % 2**32)
 
     # Light smoothing first so carved hatching survives but AI micro-noise does not.

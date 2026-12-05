@@ -44,13 +44,12 @@
 	<CanvasSizeRectangle backgroundColor={INK.ink} backgroundAlpha={0.6} />
 	<MainContainer>
 		<Container x={main.width / 2} y={main.height * 0.46} scale={pop.current}>
-			<Rectangle anchor={0.5} width={620} height={420} borderRadius={18} backgroundColor={INK.pine} borderColor={INK.snow} borderWidth={8} />
-			<Rectangle anchor={0.5} width={586} height={386} borderRadius={12} backgroundAlpha={0} borderColor={INK.ink} borderWidth={3} />
-			<Sprite key="S" anchor={0.5} x={-215} y={30} width={120} height={120} />
-			<Sprite key="S" anchor={0.5} x={215} y={30} width={120} height={120} />
-			<Text anchor={0.5} y={-130} text="THE PRESENTS ARE OPEN" style={textStyle(36, INK.gold, 5)} />
-			<Text anchor={0.5} y={10} text={`${freeSpins}`} style={textStyle(170, INK.snow, 10)} />
-			<Text anchor={0.5} y={140} text="FREE SPINS" style={textStyle(54, INK.snow, 7)} />
+			<Sprite key="signPanel" anchor={0.5} width={860} height={476} />
+			<Sprite key="S" anchor={0.5} x={-265} y={75} width={110} height={110} />
+			<Sprite key="S" anchor={0.5} x={265} y={75} width={110} height={110} />
+			<Text anchor={0.5} y={-45} text="THE PRESENTS ARE OPEN" style={textStyle(34, INK.gold, 5)} />
+			<Text anchor={0.5} y={55} text={`${freeSpins}`} style={textStyle(140, INK.snow, 10)} />
+			<Text anchor={0.5} y={160} text="FREE SPINS" style={textStyle(48, INK.snow, 7)} />
 		</Container>
 	</MainContainer>
 	<PressToContinue onpress={() => oncomplete()} />
