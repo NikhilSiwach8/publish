@@ -26,12 +26,12 @@
 	);
 
 	// The tree stands left of the grid; on portrait screens it sits above the grid, smaller.
-	const treeHeight = $derived(stacked ? board.height * 0.55 : board.height * 0.98);
-	const treeWidth = $derived((treeHeight * 2) / 3);
+	const treeHeight = $derived(stacked ? board.height * 0.55 : board.height * 0.74);
+	const treeWidth = $derived(treeHeight * 0.83); // tree art is 845x1024
 	const centre = $derived(
 		stacked
 			? { x: board.x - board.width * 0.3, y: board.y - board.height / 2 - treeHeight * 0.62 }
-			: { x: board.x - board.width / 2 - treeWidth * 0.68, y: board.y },
+			: { x: board.x - board.width * 0.75 - treeWidth * 0.42, y: board.y + board.height * 0.08 },
 	);
 
 	// Six tiers, bottom (10x) to top (500x star).
@@ -46,7 +46,7 @@
 			};
 		}),
 	);
-	const fontSize = $derived(treeHeight * 0.05);
+	const fontSize = $derived(Math.max(treeHeight * 0.05, 17));
 
 	// Portrait: no room for the tree, so the tiers become one horizontal strip above the grid.
 	const stripFont = 20;

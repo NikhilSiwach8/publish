@@ -23,7 +23,7 @@
 	const home = $derived(
 		stacked
 			? { x: board.x + board.width * 0.32, y: board.y + board.height / 2 + height * 0.55 }
-			: { x: board.x + board.width / 2 + width * 0.58, y: board.y + board.height * 0.25 },
+			: { x: board.x + board.width * 0.75 + width * 0.3, y: board.y + board.height * 0.25 },
 	);
 
 	let caption = $state('');

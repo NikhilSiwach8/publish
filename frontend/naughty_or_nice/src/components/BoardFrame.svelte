@@ -47,7 +47,7 @@
 	key="frame"
 	anchor={0.5}
 	x={board.x}
-	y={board.y}
-	width={board.width * 1.2}
-	height={board.height * 1.22}
+	y={board.y + board.height * 0.01}
+	width={board.width * 1.5}
+	height={board.height * 1.36}
 />
