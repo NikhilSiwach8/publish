@@ -2,3 +2,10 @@ node_modules/
 math-sdk/
 games/*/library/
 __pycache__/
+web-sdk/
+# frontend: links created by scripts/setup_web_sdk.sh, build output
+frontend/node_modules
+frontend/naughty_or_nice/static/assets/audio
+frontend/naughty_or_nice/static/assets/sprites/coin
+.svelte-kit/
+frontend/naughty_or_nice/build/
