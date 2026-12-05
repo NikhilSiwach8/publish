@@ -72,7 +72,7 @@
 
 	const money = (amount: number) => bookEventAmountToCurrencyString(amount);
 	const panelW = $derived(board.width * 0.4);
-	const panelH = $derived(board.height * 0.17);
+	const panelH = $derived(stacked ? 70 : board.height * 0.17);
 </script>
 
 {#if hud}
@@ -81,7 +81,7 @@
 		{@const active = duel.side === p.side}
 		<Container
 			x={stacked ? board.x + (i === 0 ? -1 : 1) * board.width * 0.25 : board.x + board.width / 2 + panelW * 0.62}
-			y={stacked ? board.y - board.height / 2 - panelH * 1.9 : board.y - board.height * 0.18 + i * panelH * 1.25}
+			y={stacked ? board.y - board.height / 2 - 150 : board.y - board.height * 0.18 + i * panelH * 1.25}
 			alpha={active ? 1 : 0.55}
 		>
 			<Rectangle
