@@ -1,21 +1,19 @@
 # Naughty or Nice: artwork prompts for ChatGPT
 
-Generated from `generate_art.py`, so these are the same prompts the API would use. There are 23 images.
+## Where things stand
+
+**Done and in the game (23):** H1–H4, L1–L5, S, M, X, krampus, krampus_cheer, nice_emblem, naughty_emblem, tree, frame, bg_base, bg_bonus.
+
+**Please resend (they didn't come through):** `bg_base_portrait.png` and `bg_bonus_portrait.png`. You already made these; just send them again in a new message. Phones show crops of the landscape scenes until then.
 
 ## How to make them
 
-1. Open a **new ChatGPT chat** and do every image in that one chat, so the style stays consistent.
-2. Paste the **first message** below once. Then send one asset prompt per message.
-3. Ask for the shape listed with each asset. Transparent assets must come back as a **PNG with a transparent background**. If one comes back on a solid colour, reply: *"Same image, but as a PNG with a fully transparent background."*
-4. If an image has text, numbers, a gradient, glow or a shiny 3D look, ask ChatGPT to redo it without that. Those are what make art look AI-made.
-5. Download each image and name it **exactly** as shown, for example `H1.png` (case matters).
-6. Put all the files in `frontend/art/raw/`, or send them to me. Then I run:
-
-```bash
-python3 frontend/art/generate_art.py --process-only
-```
-
-That applies the print look to every image: the 6-ink palette, the slightly offset black outline, paper grain and hard cut-out edges. It also resizes them for the game. You don't need to do any of that in ChatGPT.
+1. Open a **new ChatGPT chat** and paste the **first message** below once.
+2. Send one prompt per message, all in that chat.
+3. Ask for the shape listed. If a transparent one comes back on a solid colour, reply: *"Same image, but as a PNG with a fully transparent background."*
+4. If a picture starts looking like a glossy digital painting (soft glow, smooth gradients, tiny detail), reply: *"Redo it as a flat woodcut print: fewer details, bold carved outlines, flat colours."* Your backgrounds drifted that way. The game's processing hides most of it, but the closer to a print, the better.
+5. **Only the logo may contain words.** For every other image, if ChatGPT adds any text, ask it to remove it; the game writes its own text on top.
+6. Send the images in a **new message** (not while I'm working), and say which file name each one is.
 
 ## First message (paste once)
 
@@ -24,151 +22,109 @@ I'm making artwork for a Christmas slot game. I'll send one image request per me
 
 Style: an Alpine folk-art woodcut printed like an early-1900s Krampus postcard. Flat areas of colour only, printed with exactly these inks: near-black, midnight blue, pine green, cranberry red, ochre gold and cream. Bold, slightly uneven hand-carved outlines; carved hatching lines for shading instead of gradients; simple, chunky, slightly naive shapes; a little asymmetry, like it was cut by hand. Avoid: gradients, glow, lens flare, bokeh, glossy or metallic reflections, 3D rendering, photorealism, airbrushing, hyper-detail, sparkles, text, letters, numbers, signatures, watermarks, borders.
 
-Generate one image per message. Never add text, letters or numbers to an image.
+Generate one image per message. Never add text, letters or numbers unless I ask for specific words.
 ```
 
-## High symbols
+## Corrected
 
-### `H1.png`: Square (1:1), transparent PNG
+### `logo.png`: Wide (landscape), transparent PNG
 
-```
-A proud golden reindeer head with big branching antlers and a small red harness bell. A single slot-game symbol, centred, front view, filling about 85% of a square frame, isolated on a fully transparent background, with a thick cream outline around the whole silhouette so it reads at small size. Square image, same woodcut style as before.
-```
-
-### `H2.png`: Square (1:1), transparent PNG
+Replaces the logo you sent, which read "NICE OR NAUGHTY". The game is **Naughty or Nice**: NAUGHTY on top, NICE underneath. Check the spelling before you download it; if any letter is wrong, ask ChatGPT to fix only that word.
 
 ```
-A snow globe holding a tiny alpine chalet and fir trees, on a carved wooden base. A single slot-game symbol, centred, front view, filling about 85% of a square frame, isolated on a fully transparent background, with a thick cream outline around the whole silhouette so it reads at small size. Square image, same woodcut style as before.
+The game title lettering for a slot game called Naughty or Nice, set out as three lines: the word NAUGHTY on the top line in big cranberry-red carved letters, a small word OR in the middle, and the word NICE on the bottom line in big ochre-gold carved letters; spelled exactly like that and in that order, NAUGHTY on top and NICE underneath; a small Krampus head with curling horns peeks from behind the left end and a small Santa head from behind the right end; snow on top of the letters. Isolated on a fully transparent background. Wide image. Same woodcut style as before. Flat inks and carved lines, not a painting.
 ```
 
-### `H3.png`: Square (1:1), transparent PNG
+### `H4.png` (optional): Square, transparent PNG
+
+Only if you want the candy cane's bow green: in yours it's light olive, which the print processing turns gold.
 
 ```
-A gingerbread man cookie with cream icing squiggles and red gumdrop buttons, mid-wave. A single slot-game symbol, centred, front view, filling about 85% of a square frame, isolated on a fully transparent background, with a thick cream outline around the whole silhouette so it reads at small size. Square image, same woodcut style as before.
+Same candy cane as before, but make the ribbon bow a dark pine green, clearly darker than the holly leaves. Square image, transparent background, same woodcut style.
 ```
 
-### `H4.png`: Square (1:1), transparent PNG
+## New artwork
+
+These replace plain rectangles the game currently draws in code. Each one has an empty middle for the game's text.
+
+### Pop-ups and labels
+
+### `sign_panel.png`: Wide (landscape), transparent PNG
+
+Behind the bonus intro ("10 FREE SPINS"), the bonus summary and the duel result.
 
 ```
-A hooked candy cane with red and cream stripes tied with a small green ribbon. A single slot-game symbol, centred, front view, filling about 85% of a square frame, isolated on a fully transparent background, with a thick cream outline around the whole silhouette so it reads at small size. Square image, same woodcut style as before.
+An empty carved wooden sign board for game pop-up messages: a wide rectangular plank board with carved fir-branch corners and two small hanging chains at the top; the middle of the board is a large plain flat midnight-blue area with nothing on it, so text can be written over it later. Isolated on a fully transparent background. Wide image. Same woodcut style as before. Flat inks and carved lines, not a painting. No words or letters anywhere.
 ```
 
-## Low symbols (baubles)
+### `ribbon_banner.png`: Wide (landscape), transparent PNG
 
-### `L1.png`: Square (1:1), transparent PNG
-
-```
-A round red Christmas bauble with a simple carved star pattern and a gold cap. A single slot-game symbol, centred, front view, filling about 85% of a square frame, isolated on a fully transparent background, with a thick cream outline around the whole silhouette so it reads at small size. Square image, same woodcut style as before.
-```
-
-### `L2.png`: Square (1:1), transparent PNG
+Behind Krampus' trick names and the Golden Sack / ladder banners.
 
 ```
-A teardrop-shaped gold Christmas bauble with carved zig-zag bands and a dark cap. A single slot-game symbol, centred, front view, filling about 85% of a square frame, isolated on a fully transparent background, with a thick cream outline around the whole silhouette so it reads at small size. Square image, same woodcut style as before.
+An empty wide cranberry-red ribbon banner with folded, notched ends, gently curved; the middle of the ribbon is plain flat red with nothing on it, so a word can be written over it later. Isolated on a fully transparent background. Wide image. Same woodcut style as before. Flat inks and carved lines, not a painting. No words or letters anywhere.
 ```
 
-### `L3.png`: Square (1:1), transparent PNG
+### `speech_scroll.png`: Wide (landscape), transparent PNG
+
+Krampus' speech bubble.
 
 ```
-A long ribbed cream-coloured icicle bauble with a gold cap. A single slot-game symbol, centred, front view, filling about 85% of a square frame, isolated on a fully transparent background, with a thick cream outline around the whole silhouette so it reads at small size. Square image, same woodcut style as before.
+An empty cream parchment scroll used as a speech bubble: a wide unrolled scroll with curled ends and a small pointed tail at the bottom-right corner; the middle is plain flat cream with nothing on it. Isolated on a fully transparent background. Wide image. Same woodcut style as before. Flat inks and carved lines, not a painting. No words or letters anywhere.
 ```
 
-### `L4.png`: Square (1:1), transparent PNG
+### `win_plaque.png`: Wide (landscape), transparent PNG
+
+Behind the tumble win amount.
 
 ```
-A green bell-shaped Christmas ornament with a carved holly leaf pattern and a gold cap. A single slot-game symbol, centred, front view, filling about 85% of a square frame, isolated on a fully transparent background, with a thick cream outline around the whole silhouette so it reads at small size. Square image, same woodcut style as before.
+An empty small wide brass-and-wood plaque for showing a win amount: a rounded wooden board with a gold carved rim and a sprig of holly on each end; the middle is plain flat near-black with nothing on it. Isolated on a fully transparent background. Wide image. Same woodcut style as before. Flat inks and carved lines, not a painting. No words or letters anywhere.
 ```
 
-### `L5.png`: Square (1:1), transparent PNG
+### Bonus badges
+
+Shown on the bonus intro, one per bonus.
+
+### `badge_silent_night.png`: Square, transparent PNG
 
 ```
-A midnight-blue onion-dome Christmas ornament with cream dots and a gold cap. A single slot-game symbol, centred, front view, filling about 85% of a square frame, isolated on a fully transparent background, with a thick cream outline around the whole silhouette so it reads at small size. Square image, same woodcut style as before.
+A round badge emblem for the Silent Night bonus: a quiet snowy chalet under a crescent moon and stars, cream and gold on midnight blue, with a carved wooden rim. Isolated on a fully transparent background. Square image. Same woodcut style as before. Flat inks and carved lines, not a painting. No words or letters anywhere.
 ```
 
-## Special symbols
-
-### `S.png`: Square (1:1), transparent PNG
+### `badge_sleigh_ride.png`: Square, transparent PNG
 
 ```
-A wrapped Christmas present box with a big cranberry ribbon bow, wrapping paper with a pine-tree pattern. A single slot-game symbol, centred, front view, filling about 85% of a square frame, isolated on a fully transparent background, with a thick cream outline around the whole silhouette so it reads at small size. Square image, same woodcut style as before.
+A round badge emblem for the Sleigh Ride bonus: a red sleigh full of presents pulled by one reindeer over snowy hills, with a carved wooden rim. Isolated on a fully transparent background. Square image. Same woodcut style as before. Flat inks and carved lines, not a painting. No words or letters anywhere.
 ```
 
-### `M.png`: Square (1:1), transparent PNG
+### `badge_krampusnacht.png`: Square, transparent PNG
 
 ```
-An empty round evergreen wreath with red berries and a small gold bow at the bottom, the centre hole left open and plain. A single slot-game symbol, centred, front view, filling about 85% of a square frame, isolated on a fully transparent background, with a thick cream outline around the whole silhouette so it reads at small size. Square image, same woodcut style as before.
+A round badge emblem for the Krampusnacht bonus: a grinning horned Krampus face with birch switches crossed behind it, cranberry red and near-black, with a carved wooden rim. Isolated on a fully transparent background. Square image. Same woodcut style as before. Flat inks and carved lines, not a painting. No words or letters anywhere.
 ```
 
-### `X.png`: Square (1:1), transparent PNG
+### `badge_miracle.png`: Square, transparent PNG
 
 ```
-Santa's overflowing golden sack tied with red rope, spilling gold coins and small gifts. A single slot-game symbol, centred, front view, filling about 85% of a square frame, isolated on a fully transparent background, with a thick cream outline around the whole silhouette so it reads at small size. Square image, same woodcut style as before.
+A round badge emblem for the Christmas Miracle bonus: a big shining Christmas star over a fir tree, ochre gold and cream on pine green, with a carved wooden rim and small rays around the star. Isolated on a fully transparent background. Square image. Same woodcut style as before. Flat inks and carved lines, not a painting. No words or letters anywhere.
 ```
 
-## Characters and emblems
+### Particles
 
-### `krampus.png`: Tall portrait (2:3), transparent PNG
+Small falling pieces for win celebrations and snow. They replace the coin borrowed from the web-sdk sample.
 
-```
-Krampus, the horned Alpine Christmas demon: shaggy dark fur, long curling goat horns, a long red tongue, carrying birch switches and a chain, grinning mischievously; full body, standing, three-quarter view. Isolated on a fully transparent background. Tall portrait image, same woodcut style as before.
-```
-
-### `krampus_cheer.png`: Tall portrait (2:3), transparent PNG
+### `coin.png`: Square, transparent PNG
 
 ```
-Krampus, the horned Alpine Christmas demon with shaggy dark fur and long curling horns, laughing with both arms raised, birch switches in one hand; full body, dynamic pose. Isolated on a fully transparent background. Tall portrait image, same woodcut style as before.
+A single thick gold coin seen from the front, stamped with a small fir tree, used as a falling-coin particle. Isolated on a fully transparent background. Square image. Same woodcut style as before. Flat inks and carved lines, not a painting. No words or letters anywhere.
 ```
 
-### `nice_emblem.png`: Square (1:1), transparent PNG
+### `snowflake.png`: Square, transparent PNG
 
 ```
-A round badge emblem: Santa's sleigh with a single reindeer under a crescent moon, cream and gold on pine green. Isolated on a fully transparent background. Square image, same woodcut style as before.
+A single six-pointed snowflake carved from a woodblock, cream coloured, used as a falling-snow particle. Isolated on a fully transparent background. Square image. Same woodcut style as before. Flat inks and carved lines, not a painting. No words or letters anywhere.
 ```
 
-### `naughty_emblem.png`: Square (1:1), transparent PNG
+## After you send them
 
-```
-A round badge emblem: Krampus' sack and crossed birch switches with a lump of coal, cream and red on midnight blue. Isolated on a fully transparent background. Square image, same woodcut style as before.
-```
-
-## Tree Ladder
-
-### `tree.png`: Tall portrait (2:3), transparent PNG
-
-```
-A tall stylised Christmas fir tree with six clear tiers of branches, a plain unlit star on top, small empty round hooks along each tier, no ornaments on it. Isolated on a fully transparent background. Tall portrait image, same woodcut style as before.
-```
-
-## Board frame
-
-### `frame.png`: Wide landscape (3:2), transparent PNG
-
-```
-A carved wooden rectangular frame for a game grid, folk-art carving of fir branches, holly and little stars, the inside of the frame completely empty and transparent, wide landscape proportions. Isolated on a fully transparent background. Wide landscape image, same woodcut style as before.
-```
-
-## Backgrounds
-
-### `bg_base.png`: Wide landscape (3:2), no transparency
-
-```
-A wide winter night scene: a snowy Alpine village with steep-roofed chalets, warm lit windows, fir forest, mountains and a big pale moon; the middle of the image is calm and simple so a game grid can sit over it. Fill the whole image edge to edge, no transparency. Wide landscape image, same woodcut style as before.
-```
-
-### `bg_bonus.png`: Wide landscape (3:2), no transparency
-
-```
-A wide Krampusnacht scene: the same snowy Alpine village at night but under a deep red sky, torches, horned silhouettes in the distance and falling snow; the middle is calm and simple. Fill the whole image edge to edge, no transparency. Wide landscape image, same woodcut style as before.
-```
-
-### `bg_base_portrait.png`: Tall portrait (2:3), no transparency
-
-```
-A tall winter night scene: a snowy Alpine village with steep-roofed chalets, warm lit windows, fir forest and a big pale moon; the middle is calm and simple so a game grid can sit over it. Fill the whole image edge to edge, no transparency. Tall portrait image, same woodcut style as before.
-```
-
-### `bg_bonus_portrait.png`: Tall portrait (2:3), no transparency
-
-```
-A tall Krampusnacht scene: a snowy Alpine village under a deep red night sky with torches and distant horned silhouettes; the middle is calm and simple. Fill the whole image edge to edge, no transparency. Tall portrait image, same woodcut style as before.
-```
+I run the same print processing on each image (6 inks, offset outline, paper grain, hard edges), put it into the game in place of the code-drawn shape, check it in Storybook and commit it.

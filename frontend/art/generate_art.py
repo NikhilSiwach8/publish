@@ -129,6 +129,66 @@ ASSETS = {
         "the inside of the frame completely empty and transparent, wide landscape proportions",
         "1536x1024", True, "frame.png",
     ),
+    # Title and UI pieces (the game draws all text over the plain areas, so none of these contain text,
+    # except the logo)
+    "logo": (
+        "the game title lettering for a slot game called Naughty or Nice, set out as three lines: "
+        "the word NAUGHTY on the top line in big cranberry-red carved letters, a small word OR in the middle, "
+        "and the word NICE on the bottom line in big ochre-gold carved letters; spelled exactly like that "
+        "and in that order, NAUGHTY on top and NICE underneath; a small Krampus head with curling horns peeks "
+        "from behind the left end and a small Santa head from behind the right end; snow on top of the letters",
+        "1536x1024", True, "logo.png",
+    ),
+    "sign_panel": (
+        "an empty carved wooden sign board for game pop-up messages: a wide rectangular plank board with "
+        "carved fir-branch corners and two small hanging chains at the top; the middle of the board is a large "
+        "plain flat midnight-blue area with nothing on it, so text can be written over it later",
+        "1536x1024", True, "sign_panel.png",
+    ),
+    "ribbon_banner": (
+        "an empty wide cranberry-red ribbon banner with folded, notched ends, gently curved; the middle of "
+        "the ribbon is plain flat red with nothing on it, so a word can be written over it later",
+        "1536x1024", True, "ribbon_banner.png",
+    ),
+    "speech_scroll": (
+        "an empty cream parchment scroll used as a speech bubble: a wide unrolled scroll with curled ends "
+        "and a small pointed tail at the bottom-right corner; the middle is plain flat cream with nothing on it",
+        "1536x1024", True, "speech_scroll.png",
+    ),
+    "win_plaque": (
+        "an empty small wide brass-and-wood plaque for showing a win amount: a rounded wooden board with a gold "
+        "carved rim and a sprig of holly on each end; the middle is plain flat near-black with nothing on it",
+        "1536x1024", True, "win_plaque.png",
+    ),
+    "badge_silent_night": (
+        "a round badge emblem for the Silent Night bonus: a quiet snowy chalet under a crescent moon and stars, "
+        "cream and gold on midnight blue, with a carved wooden rim",
+        "1024x1024", True, "badge_silent_night.png",
+    ),
+    "badge_sleigh_ride": (
+        "a round badge emblem for the Sleigh Ride bonus: a red sleigh full of presents pulled by one reindeer "
+        "over snowy hills, with a carved wooden rim",
+        "1024x1024", True, "badge_sleigh_ride.png",
+    ),
+    "badge_krampusnacht": (
+        "a round badge emblem for the Krampusnacht bonus: a grinning horned Krampus face with birch switches "
+        "crossed behind it, cranberry red and near-black, with a carved wooden rim",
+        "1024x1024", True, "badge_krampusnacht.png",
+    ),
+    "badge_miracle": (
+        "a round badge emblem for the Christmas Miracle bonus: a big shining Christmas star over a fir tree, "
+        "ochre gold and cream on pine green, with a carved wooden rim and small rays around the star",
+        "1024x1024", True, "badge_miracle.png",
+    ),
+    "coin": (
+        "a single thick gold coin seen from the front, stamped with a small fir tree, used as a falling-coin "
+        "particle",
+        "1024x1024", True, "coin.png",
+    ),
+    "snowflake": (
+        "a single six-pointed snowflake carved from a woodblock, cream coloured, used as a falling-snow particle",
+        "1024x1024", True, "snowflake.png",
+    ),
 }
 
 
@@ -137,7 +197,8 @@ def prompt_for(key):
     framing = SYMBOL_FRAMING if transparent and key in SYMBOL_KEYS else ""
     if transparent and key not in SYMBOL_KEYS:
         framing = "Isolated on a fully transparent background."
-    return f"{subject}. {framing} {STYLE}"
+    style = STYLE.replace(" text, letters, numbers,", "") if key == "logo" else STYLE
+    return f"{subject}. {framing} {style}"
 
 
 SYMBOL_KEYS = {"H1", "H2", "H3", "H4", "L1", "L2", "L3", "L4", "L5", "S", "M", "X"}
@@ -256,7 +317,7 @@ def _pad_square(im):
 
 def _fit(im, key):
     """Final sizes: symbols 256 px, backgrounds 2048 px wide/tall, others 1024 px max."""
-    if key in SYMBOL_KEYS:
+    if key in SYMBOL_KEYS or key in ("coin", "snowflake"):
         target = 256
     elif key.startswith("bg_"):
         target = 2048
