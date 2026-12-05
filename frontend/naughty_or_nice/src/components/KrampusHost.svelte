@@ -18,12 +18,12 @@
 	const stacked = $derived(context.stateLayoutDerived.isStacked());
 
 	// Krampus stands to the right of the grid (below it on portrait screens) and leaps in for each trick.
-	const height = $derived(stacked ? board.height * 0.62 : board.height * 1.0);
-	const width = $derived((height * 2) / 3);
+	const height = $derived(stacked ? board.height * 0.5 : board.height * 0.6);
+	const width = $derived(height); // the Krampus art is roughly square
 	const home = $derived(
 		stacked
 			? { x: board.x + board.width * 0.32, y: board.y + board.height / 2 + height * 0.55 }
-			: { x: board.x + board.width / 2 + width * 0.85, y: board.y + board.height * 0.12 },
+			: { x: board.x + board.width / 2 + width * 0.58, y: board.y + board.height * 0.25 },
 	);
 
 	let caption = $state('');
